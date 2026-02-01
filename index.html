@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>★彡[ꜰɪɴᴅᴇʀɢᴀᴍᴇʀ]彡★</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #2a004d, #12001a);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: #12001a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    animation: pulse 1.2s infinite alternate;
+}
+@keyframes pulse {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+/* PARTICULAS */
+.particle {
+    position: absolute;
+    background: #b300ff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float linear infinite;
+    z-index: 1;
+}
+
+@keyframes float {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-20vh); }
+}
+
+/* CONTENEDOR */
+.container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* CARD */
+.card {
+    background: rgba(0,0,0,0.75);
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(180,0,255,0.6);
+    max-width: 340px;
+    width: 90%;
+}
+
+img {
+    width: 110px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #b300ff);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    color: #e6b3ff;
+    text-shadow: 0 0 10px #b300ff, 0 0 30px #7a00ff;
+    animation: neon 2s infinite alternate;
+}
+@keyframes neon {
+    from { text-shadow: 0 0 10px #b300ff; }
+    to { text-shadow: 0 0 35px #7a00ff; }
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.08); }
+
+.discord { background: #5865F2; }
+.youtube { background: #FF0033; }
+.music   { background: linear-gradient(135deg, #b300ff, #7a00ff); }
+
+.visits {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Cargando...</div>
+
+<div class="container">
+<div class="card">
+    <img src="logo.png" alt="Logo">
+    <h1>★彡[ꜰɪɴᴅᴇʀɢᴀᴍᴇʀ]彡★</h1>
+    <p>Seguime en mis redes</p>
+
+    <div class="buttons">
+        <button class="discord" onclick="window.open('https://discord.gg/NSzsbZNg','_blank')">Discord</button>
+        <button class="youtube" onclick="window.open('https://www.youtube.com/@finderga','_blank')">YouTube</button>
+        <button class="music" onclick="toggleMusic()">🎵 Música</button>
+    </div>
+
+    <div class="visits">
+        👀 Visitas: <span id="count">0</span>
+    </div>
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* LOADING */
+window.onload = () => {
+    document.getElementById("loading").style.display = "none";
+};
+
+/* MUSICA */
+const music = document.getElementById("bgMusic");
+let playing = false;
+function toggleMusic() {
+    playing ? music.pause() : music.play();
+    playing = !playing;
+}
+
+/* CONTADOR LOCAL */
+let visitas = localStorage.getItem("visitas") || 0;
+visitas++;
+localStorage.setItem("visitas", visitas);
+document.getElementById("count").textContent = visitas;
+
+/* PARTICULAS */
+const total = 120;
+for (let i = 0; i < total; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+
+    const size = 2 + Math.random() * 4;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+
+    p.style.left = Math.random() * window.innerWidth + "px";
+    p.style.top = Math.random() * window.innerHeight + "px";
+    p.style.opacity = 0.3 + Math.random() * 0.7;
+    p.style.animationDuration = 4 + Math.random() * 8 + "s";
+
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
